@@ -1,35 +1,25 @@
 const express = require("express");
 const Rating = require("../models/Rating");
-
 const router = express.Router();
 
-// ➕ Ajouter une note
 router.post("/", async (req, res) => {
-  const { userId, movieId, rating } = req.body;
+  const { user, movieId, value } = req.body;
 
-  const newRating = new Rating({ userId, movieId, rating });
-  await newRating.save();
+  await Rating.findOneAndUpdate(
+    { user, movieId },
+    { value },
+    { upsert: true }
+  );
 
-  res.json({ message: "Rating added" });
+  res.json({ success: true });
 });
 
-// 📊 Moyenne d’un film
-router.get("/:movieId/average", async (req, res) => {
-  const movieId = Number(req.params.movieId);
-
-  const result = await Rating.aggregate([
-    { $match: { movieId } },
-    { $group: { _id: "$movieId", avgRating: { $avg: "$rating" } } }
-  ]);
-
-  res.json(result[0] || { avgRating: 0 });
-});
-
-// 📄 Notes d’un film
 router.get("/:movieId", async (req, res) => {
-  const movieId = Number(req.params.movieId);
-  const ratings = await Rating.find({ movieId });
-  res.json(ratings);
+  const ratings = await Rating.find({ movieId: req.params.movieId });
+  const avg =
+    ratings.reduce((a, r) => a + r.value, 0) / (ratings.length || 1);
+
+  res.json({ avg });
 });
 
 module.exports = router;

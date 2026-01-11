@@ -1,64 +1,31 @@
-import { useState } from "react";
-
 export default function Login({ onLogin }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isSignup, setIsSignup] = useState(false);
-  const [error, setError] = useState("");
+  const submit = async (e) => {
+    e.preventDefault();
 
-  const submit = async () => {
-    setError("");
-
-    const url = isSignup
-      ? "http://localhost:3000/api/auth/register"
-      : "http://localhost:3000/api/auth/login";
-
-    const body = isSignup
-      ? { username: email.split("@")[0], email, password }
-      : { email, password };
-
-    const res = await fetch(url, {
+    const res = await fetch("http://localhost:3000/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body)
+      body: JSON.stringify({
+        email: e.target.email.value,
+        password: e.target.password.value,
+      }),
     });
 
     const data = await res.json();
 
-    if (!res.ok) {
-      setError(data.message);
-      return;
-    }
-
-    if (!isSignup) onLogin(data);
-    else {
-      alert("Compte créé !");
-      setIsSignup(false);
+    if (res.ok) {
+      onLogin(data.user);
+    } else {
+      alert(data.message);
     }
   };
 
   return (
-    <>
-      <h3>{isSignup ? "Créer un compte" : "Connexion"}</h3>
-
-      <input placeholder="Email" onChange={e => setEmail(e.target.value)} />
-      <input type="password" placeholder="Mot de passe" onChange={e => setPassword(e.target.value)} />
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
-
-      <button onClick={submit}>
-        {isSignup ? "S'inscrire" : "Se connecter"}
-      </button>
-
-      <p style={{ marginTop: 12 }}>
-        {isSignup ? "Déjà un compte ?" : "Nouveau ?"}{" "}
-        <span
-          style={{ color: "#e50914", cursor: "pointer" }}
-          onClick={() => setIsSignup(!isSignup)}
-        >
-          {isSignup ? "Connexion" : "Créer un compte"}
-        </span>
-      </p>
-    </>
+    <form onSubmit={submit} className="login-box">
+      <h2>Connexion</h2>
+      <input name="email" placeholder="Email" />
+      <input name="password" type="password" placeholder="Mot de passe" />
+      <button>Se connecter</button>
+    </form>
   );
 }

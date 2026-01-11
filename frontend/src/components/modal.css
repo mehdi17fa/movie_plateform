@@ -1,0 +1,32 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal {
+  background: #111;
+  padding: 20px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+}
+
+.modal img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.stars span {
+  font-size: 28px;
+  cursor: pointer;
+  color: gray;
+}
+
+.stars .filled {
+  color: gold;
+}

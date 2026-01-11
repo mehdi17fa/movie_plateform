@@ -1,26 +1,20 @@
-export default function MovieCard({ movie, rating, onRate }) {
+import { getPosterUrl } from "../utils/tmdb";
+
+export default function MovieCard({ movie }) {
   return (
     <div className="movie-card">
       <img
-        src={movie.poster || "/placeholder.jpg"}
+        src={getPosterUrl(movie.posterPath)}
         alt={movie.title}
+        className="movie-poster"
       />
 
       <div className="movie-info">
-        <h3>{movie.title} ({movie.year})</h3>
-        <p>{movie.genres}</p>
-
-        <div className="stars">
-          {[1,2,3,4,5].map(star => (
-            <span
-              key={star}
-              onClick={() => onRate(movie._id, star)}
-              className={rating >= star ? "active" : ""}
-            >
-              ★
-            </span>
-          ))}
-        </div>
+        <h3 className="movie-title">{movie.title || "Untitled"}</h3>
+        {movie.genres && (
+          <p className="movie-genres">{movie.genres.replaceAll("|", " · ")}</p>
+        )}
+        {movie.year && <p>{movie.year}</p>}
       </div>
     </div>
   );

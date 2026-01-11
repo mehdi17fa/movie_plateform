@@ -1,9 +1,9 @@
 const mongoose = require("mongoose");
 
-const RatingSchema = new mongoose.Schema({
-  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+const ratingSchema = new mongoose.Schema({
+  user: String,
   movieId: Number,
-  rating: Number
+  value: Number,
 });
 
-module.exports = mongoose.model("Rating", RatingSchema);
+module.exports = mongoose.model("Rating", ratingSchema);

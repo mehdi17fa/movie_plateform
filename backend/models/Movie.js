@@ -1,10 +1,11 @@
 const mongoose = require("mongoose");
 
-const MovieSchema = new mongoose.Schema({
-  title: String,
-  year: Number,
+const movieSchema = new mongoose.Schema({
+  movieId: Number,
+  title: { type: String, required: true },
   genres: String,
-  poster: String
+  year: Number,
+  posterPath: String // ✅ IMPORTANT
 });
 
-module.exports = mongoose.model("Movie", MovieSchema);
+module.exports = mongoose.model("Movie", movieSchema);

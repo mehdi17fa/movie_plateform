@@ -32,9 +32,13 @@ router.post("/login", async (req, res) => {
 
   res.json({
     message: "Login success",
-    userId: user._id,
-    username: user.username
+    user: {
+      id: user._id,
+      username: user.username,
+      email: user.email
+    }
   });
 });
+
 
 module.exports = router;

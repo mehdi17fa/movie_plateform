@@ -1,33 +1,26 @@
 import { useState } from "react";
 import Login from "./components/Login";
 import MovieList from "./components/MovieList";
-import "./index.css";
+import "./App.css";
 
 export default function App() {
   const [user, setUser] = useState(null);
 
+  if (!user) {
+    return <Login onLogin={setUser} />;
+  }
+
   return (
     <>
       <header className="header">
-        <h1>MovieApp</h1>
-
-        {user && (
-          <div className="user-box">
-            <span>👤 {user.username}</span>
-            <button className="logout-btn" onClick={() => setUser(null)}>
-              Se déconnecter
-            </button>
-          </div>
-        )}
+        <h1 className="logo">MovieApp</h1>
+        <div>
+          {user.email}
+          <button onClick={() => setUser(null)}>Se déconnecter</button>
+        </div>
       </header>
 
-      {!user ? (
-        <div className="login-box">
-          <Login onLogin={setUser} />
-        </div>
-      ) : (
-        <MovieList user={user} />
-      )}
+      <MovieList />
     </>
   );
 }
